@@ -1,36 +1,75 @@
-# Tạo index.html echo '<!doctype html>' > index.html echo '
+<!doctype html>
 <html lang="vi">
-  ' >> index.html echo '<head>
-    ' >> index.html echo '
+  <head>
     <meta charset="UTF-8" />
-    ' >> index.html echo '
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    ' >> index.html echo '
     <title>Todo App</title>
-    ' >> index.html echo '
     <link rel="stylesheet" href="style.css" />
-    ' >> index.html echo '</head
-  >' >> index.html echo '
+  </head>
   <body>
-    ' >> index.html echo '
-    <div class="container">
-      ' >> index.html echo '
-      <h1>📝 Todo App</h1>
-      ' >> index.html echo '
-      <form id="todo-form">
-        ' >> index.html echo '
-        <input type="text" id="todo-input" placeholder="Nhập công việc..." />'
-        >> index.html echo ' <button type="submit">Thêm</button>' >> index.html
-        echo '
-      </form>
-      ' >> index.html echo '
-      <ul id="todo-list"></ul>
-      ' >> index.html echo '
+    <div class="app-wrapper">
+      <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+          <div class="header-icon">✅</div>
+          <h1>Todo App</h1>
+          <p class="subtitle">Quản lý công việc của bạn</p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+          <div class="stat">
+            <span class="stat-number" id="total-count">0</span>
+            <span class="stat-label">Tổng</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="active-count">0</span>
+            <span class="stat-label">Đang làm</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="done-count">0</span>
+            <span class="stat-label">Hoàn thành</span>
+          </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <div class="input-wrapper">
+            <span class="input-icon">🖊️</span>
+            <input
+              type="text"
+              id="todo-input"
+              placeholder="Thêm công việc mới..."
+              maxlength="100"
+            />
+          </div>
+          <button type="submit" class="btn-add"><span>+</span> Thêm</button>
+        </form>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">Tất cả</button>
+          <button class="tab" data-filter="active">Đang làm</button>
+          <button class="tab" data-filter="done">Hoàn thành</button>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="todo-list"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>Chưa có công việc nào</p>
+          <span>Thêm công việc đầu tiên của bạn!</span>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="footer-actions" id="footer-actions" style="display: none">
+          <span id="remaining-text">0 việc chưa xong</span>
+          <button class="btn-clear" id="clear-done">Xóa đã hoàn thành</button>
+        </div>
+      </div>
     </div>
-    ' >> index.html echo '
     <script src="app.js"></script>
-    ' >> index.html echo '
   </body>
-  ' >> index.html echo '
 </html>
-' >> index.html
